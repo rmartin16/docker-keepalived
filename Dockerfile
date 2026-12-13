@@ -1,4 +1,4 @@
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS builder
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS builder
 LABEL maintainer="Russell Martin - github/rmartin16/docker-keepalived"
 LABEL description="multiarch keepalived"
 
@@ -61,7 +61,7 @@ RUN make
 RUN make install
 RUN strip /usr/sbin/keepalived
 
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 RUN apk --no-cache add \
        file \
        ipset \
